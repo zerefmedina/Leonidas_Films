@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Leonidas Films</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Leonidas Films: producción a la carta, gestión del negocio, y levantamiento de contenido para redes." />
+
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.14);
+      --accent: #7dd3fc; /* editable */
+      --radius: 16px;
+      --max: 1100px;
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(125, 211, 252, .14), transparent 55%),
+                  radial-gradient(900px 600px at 95% 0%, rgba(167, 139, 250, .12), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+    /* Navbar */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11,15,26,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .dot{
+      width: 10px; height:10px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(125,211,252,.14);
+    }
+    .tabs{
+      display:flex; flex-wrap: wrap; gap: 8px;
+      justify-content: flex-end;
+    }
+    .tab{
+      font-size: 14px;
+      color: var(--muted);
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      transition: .2s ease;
+    }
+    .tab:hover{ color: var(--text); border-color: rgba(255,255,255,.24); }
+    .tab.active{
+      color: var(--bg);
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 56px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .hero-card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border-radius: var(--radius);
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+    .kicker{
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    h1{
+      margin: 10px 0 10px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.1;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 55ch;
+    }
+    .actions{ display:flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      transition: .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.25); }
+    .btn.primary{
+      background: var(--accent);
+      color: #051018;
+      border-color: transparent;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat b{ display:block; font-size: 16px; }
+    .stat span{ color: var(--muted); font-size: 12px; }
+
+    .hero-media{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(255,255,255,.03);
+      position: relative;
+      min-height: 240px;
+    }
+    .hero-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+      opacity: .92;
+    }
+    .hero-media .overlay{
+      position:absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,15,26,.15), rgba(11,15,26,.65));
+    }
+    .hero-media .badge{
+      position:absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(11,15,26,.45);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Sections */
+    section{ padding: 40px 0; }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 62ch;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .card .img{
+      height: 160px;
+      position: relative;
+    }
+    .card img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+      opacity:.92;
+    }
+    .card .img::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(11,15,26,.15), rgba(11,15,26,.6));
+    }
+    .card .body{ padding: 16px; }
+    .tag{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card h3{ margin: 10px 0 6px; font-size: 18px; }
+    .card p{ margin:0; color: var(--muted); font-size: 14px; }
+    .list{
+      margin-top: 12px;
+      display:grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .list span{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .list i{
+      width: 7px; height:7px; border-radius: 999px;
+      background: var(--accent);
+      margin-top: 6px;
+      flex: 0 0 auto;
+    }
+
+    /* CTA + Contact */
+    .cta{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(125,211,252,.12), rgba(255,255,255,.03));
+      padding: 18px;
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .cta b{ font-size: 16px; }
+    .cta small{ display:block; color: var(--muted); margin-top: 4px; }
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .contact .panel{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+    }
+    .contact label{
+      display:block; font-size: 12px; color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .contact input, .contact textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(11,15,26,.55);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+    .contact textarea{ min-height: 120px; resize: vertical; }
+
+    footer{
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .card{ grid-column: span 12; }
+      .contact{ grid-template-columns: 1fr; }
+      .stats{ grid-template-columns: 1fr; }
+      .tabs{ justify-content: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="dot"></span>
+        <span>Leonidas Films</span>
+      </a>
+
+      <!-- “Pestañas” (son anchors a secciones) -->
+      <div class="tabs" id="tabs">
+        <a class="tab active" href="#inicio">Inicio</a>
+        <a class="tab" href="#produccion">Producción a la carta</a>
+        <a class="tab" href="#gestion">Gestión del negocio</a>
+        <a class="tab" href="#redes">Contenido para redes</a>
+        <a class="tab" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-card">
+        <div class="kicker">Contenido · Producción · Crecimiento</div>
+        <h1>De idea a impacto, con una ejecución limpia.</h1>
+        <p class="lead">
+          Leonidas Films construye contenido audiovisual minimalista y estratégico: producción a la carta,
+          levantamiento de contenido para redes y un sistema para que tu negocio venda mejor.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#contacto">Pedir propuesta</a>
+          <a class="btn" href="#produccion">Ver servicios</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>Enfoque</b><span>Claridad + consistencia</span></div>
+          <div class="stat"><b>Entrega</b><span>Listo para publicar</span></div>
+          <div class="stat"><b>Objetivo</b><span>Crecer y convertir</span></div>
+        </div>
+      </div>
+
+      <div class="hero-media" aria-label="Imagen de producción audiovisual">
+        <!-- IMAGEN STOCK (editable) -->
+        <img
+          src="https://images.unsplash.com/photo-1526481280695-3c687fd5432c?auto=format&fit=crop&w=1600&q=80"
+          alt="Cámara en producción"
+        />
+        <div class="overlay"></div>
+        <div class="badge">
+          Minimal · Directo · Editable<br/>
+          <span style="color: var(--muted); font-size: 12px;">Estructura lista para GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCCIÓN A LA CARTA -->
+  <section id="produccion">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Producción a la carta</h2>
+          <p>Producción modular: eliges lo que necesitas, sin complicarte con paquetes rígidos.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1497015289639-54688650d173?auto=format&fit=crop&w=1600&q=80"
+              alt="Set de grabación"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">🎬 Producción modular</span>
+            <h3>Grabación, edición y entrega final</h3>
+            <p>Reels, videos promocionales, cobertura de eventos y piezas para campañas.</p>
+            <div class="list">
+              <span><i></i>Preproducción ligera (brief + plan de toma)</span>
+              <span><i></i>Grabación en locación</span>
+              <span><i></i>Edición + versiones para formatos</span>
+              <span><i></i>Entrega organizada por carpetas</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=80"
+              alt="Edición de video en computadora"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">✂️ Postproducción</span>
+            <h3>Edición con intención</h3>
+            <p>Un estilo limpio: ritmo, claridad, audio cuidado y enfoque en conversión.</p>
+            <div class="list">
+              <span><i></i>Color básico + look consistente</span>
+              <span><i></i>Subtítulos + textos minimal</span>
+              <span><i></i>Entregas por etapas (v1, v2, final)</span>
+              <span><i></i>Adaptación a IG/TikTok/YouTube</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta" style="margin-top: 14px;">
+        <div>
+          <b>¿Quieres una pieza específica esta semana?</b>
+          <small>Te armamos un plan rápido y te entregamos listo para publicar.</small>
+        </div>
+        <a class="btn primary" href="#contacto">Cotizar producción</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTIÓN DEL NEGOCIO -->
+  <section id="gestion">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Manejo y gestión de tu negocio</h2>
+          <p>Ordenamos tu oferta y tu proceso de venta para que el contenido tenga un “para qué”.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1600&q=80"
+              alt="Planeación de negocio"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">📌 Sistema</span>
+            <h3>Oferta, flujo y seguimiento</h3>
+            <p>Un modelo simple para vender: qué ofreces, cómo lo comunicas y cómo cierras.</p>
+            <div class="list">
+              <span><i></i>Definición de servicios (claros y vendibles)</span>
+              <span><i></i>Guía de precio/alcance por niveles</span>
+              <span><i></i>Proceso de atención y cierre (paso a paso)</span>
+              <span><i></i>Plantillas: mensajes, brief, entrega</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80"
+              alt="Métricas en dashboard"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">📈 Control</span>
+            <h3>Métricas que sí importan</h3>
+            <p>Lo mínimo necesario para saber qué funciona y qué ajustar (sin complicarte).</p>
+            <div class="list">
+              <span><i></i>Contenido: retención y guardados</span>
+              <span><i></i>Ventas: leads y conversiones</span>
+              <span><i></i>Calendario editorial simple</span>
+              <span><i></i>Reporte mensual accionable</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES SOCIALES -->
+  <section id="redes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Levantamiento de contenido para redes</h2>
+          <p>Grabamos “en volumen inteligente”: suficiente material para semanas, con coherencia visual.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1600&q=80"
+              alt="Creación de contenido para redes"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">📱 Producción para redes</span>
+            <h3>Sesión de contenido</h3>
+            <p>Una jornada de grabación con lista de tomas: ganchos, b-roll, testimonios y producto.</p>
+            <div class="list">
+              <span><i></i>Guion corto por pieza (hook → valor → CTA)</span>
+              <span><i></i>Variantes por plataforma</span>
+              <span><i></i>Carpeta final con nombres claros</span>
+              <span><i></i>Thumbnails / portadas minimal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img">
+            <img
+              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80"
+              alt="Equipo trabajando"
+            />
+          </div>
+          <div class="body">
+            <span class="tag">🗓️ Consistencia</span>
+            <h3>Gestión y publicación</h3>
+            <p>Si lo quieres completo: calendario, copies y ritmo de publicación con seguimiento.</p>
+            <div class="list">
+              <span><i></i>Plan semanal (qué, cuándo, por qué)</span>
+              <span><i></i>Copywriting simple y efectivo</span>
+              <span><i></i>Optimización por resultados</span>
+              <span><i></i>Revisión mensual (ajustes reales)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta" style="margin-top: 14px;">
+        <div>
+          <b>¿Quieres que esto sea vendible “hoy”?</b>
+          <small>Te lo dejo listo con textos editables y botón de WhatsApp/email.</small>
+        </div>
+        <a class="btn" href="#contacto">Armar mi propuesta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Contacto</h2>
+          <p>Deja tu mensaje. También puedes reemplazar esto por WhatsApp, un formulario real o un link a Calendly.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="panel">
+          <b style="display:block; margin-bottom: 10px;">Datos editables</b>
+          <p style="color: var(--muted); margin-top:0;">
+            Edita aquí cuando quieras. Solo cambia el texto en el HTML y listo.
+          </p>
+          <p style="margin: 12px 0 0;">
+            <span style="color: var(--muted);">Correo:</span> <b>contacto@leonidasfilms.com</b><br/>
+            <span style="color: var(--muted);">Instagram:</span> <b>@leonidasfilms</b><br/>
+            <span style="color: var(--muted);">Ciudad:</span> <b>CDMX</b>
+          </p>
+          <div class="actions" style="margin-top: 14px;">
+            <!-- Botón mail (funciona sin servidor) -->
+            <a class="btn primary" href="mailto:contacto@leonidasfilms.com?subject=Propuesta%20Leonidas%20Films">
+              Enviar correo
+            </a>
+            <!-- Botón WhatsApp (cambia el número) -->
+            <a class="btn" href="https://wa.me/5210000000000?text=Hola%20Leonidas%20Films%2C%20quiero%20una%20propuesta." target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+          </div>
+          <p style="color: var(--muted); font-size: 12px; margin-top: 12px;">
+            *Tip: cambia el número “5210000000000” por tu WhatsApp real.
+          </p>
+        </div>
+
+        <div class="panel">
+          <b style="display:block; margin-bottom: 10px;">Mensaje rápido (sin servidor)</b>
+          <p style="color: var(--muted); margin-top:0; font-size: 13px;">
+            Este formulario no “envía” a una base de datos porque no usamos servidor. Pero sirve como plantilla.
+            Si quieres que mande a tu correo con 1 clic, lo hacemos con un servicio tipo Formspree (opcional).
+          </p>
+
+          <label>Nombre</label>
+          <input placeholder="Tu nombre" />
+
+          <div style="height:10px"></div>
+
+          <label>Proyecto</label>
+          <input placeholder="¿Qué necesitas?" />
+
+          <div style="height:10px"></div>
+
+          <label>Mensaje</label>
+          <textarea placeholder="Cuéntame el objetivo, fecha y alcance."></textarea>
+
+          <div style="height:12px"></div>
+
+          <a class="btn" href="mailto:contacto@leonidasfilms.com?subject=Contacto%20desde%20la%20web%20Leonidas%20Films">
+            Usar este texto para correo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+      <span>© 2026 Leonidas Films</span>
+      <span style="color: var(--muted);">Hecho para hosting estático (GitHub Pages).</span>
+    </div>
+  </footer>
+
+  <script>
+    // Marca la “pestaña” activa según la sección visible
+    const tabs = Array.from(document.querySelectorAll('#tabs .tab'));
+    const sections = tabs
+      .map(t => document.querySelector(t.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + id));
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          setActive(entry.target.id);
+        }
+      });
+    }, { root: null, rootMargin: '-35% 0px -60% 0px', threshold: 0.01 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
